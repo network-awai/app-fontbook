@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-fontbook
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.appfontbook.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-fontbook")
+  (:iri-base "https://itonami.cloud/ns/app-fontbook#")
+
+  (class :app-fontbook/FontFamily
+    (:extends [:kotoba/Resource])
+    (:implements [:app-fontbook/DomainGovernedArtifact])
+    (:primary-key :app-fontbook/entityId)
+    (:required [:app-fontbook/entityId :app-fontbook/familyName :app-fontbook/designer :app-fontbook/releaseYear :app-fontbook/isSystemFont :app-fontbook/lastModified])
+    (:invariant "All of Book, Roman, Normal, Text, and empty style normalise to Regular; no family may show multiple distinct Regular rows.")
+    (:meaning "Invariant enforcer"))
+
+  (class :app-fontbook/FontFace
+    (:extends [:kotoba/Resource])
+    (:implements [:app-fontbook/DomainGovernedArtifact])
+    (:primary-key :app-fontbook/entityId)
+    (:required [:app-fontbook/entityId :app-fontbook/faceLabel :app-fontbook/styleName :app-fontbook/normalisedStyle :app-fontbook/installSource :app-fontbook/isDuplicate :app-fontbook/registeredAt])
+    (:invariant "Weight is stored as a number, not a style name; an undeterminable weight is nil, never defaulted to 400.")
+    (:meaning "Type constraint"))
+
+  (class :app-fontbook/WeightRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:app-fontbook/DomainGovernedArtifact])
+    (:primary-key :app-fontbook/entityId)
+    (:required [:app-fontbook/entityId :app-fontbook/numericWeight :app-fontbook/weightBadge :app-fontbook/isDeterminable :app-fontbook/computedAt])
+    (:invariant "A face is identified by family plus style, not by file path; path-based keys are forbidden.")
+    (:meaning "Keying rule"))
+
+  (class :app-fontbook/ProvenanceArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:app-fontbook/DomainGovernedArtifact])
+    (:primary-key :app-fontbook/entityId)
+    (:required [:app-fontbook/entityId :app-fontbook/artifactPath :app-fontbook/sourceCommitSha :app-fontbook/buildTimestamp :app-fontbook/publicationStatus :app-fontbook/isPublished])
+    (:invariant "Duplicate installations of the same face are surfaced as separate records with isDuplicate=true, never silently merged.")
+    (:meaning "Deduplication policy"))
+
+  (class :app-fontbook/CatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:app-fontbook/DomainGovernedArtifact])
+    (:primary-key :app-fontbook/entityId)
+    (:required [:app-fontbook/entityId :app-fontbook/catalogKey :app-fontbook/sortOrder :app-fontbook/entryStatus :app-fontbook/indexedAt])
+    (:invariant "Every compiled WASM artifact must carry a source commit SHA and build timestamp before publication.")
+    (:meaning "Auditability guard"))
+
+  (class :app-fontbook/WeightParityCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:app-fontbook/DomainGovernedArtifact])
+    (:primary-key :app-fontbook/entityId)
+    (:required [:app-fontbook/entityId :app-fontbook/checkResult :app-fontbook/mismatchCount :app-fontbook/totalChecked :app-fontbook/ranAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A test run verifying that computed weights match expected values across the catalog."))
+
+  (relation :app-fontbook/familyContainsFace
+    (:from :app-fontbook/FontFamily)
+    (:to :app-fontbook/FontFace)
+    (:foreign-key :app-fontbook/entityId))
+
+  (relation :app-fontbook/faceHasWeight
+    (:from :app-fontbook/FontFace)
+    (:to :app-fontbook/WeightRecord)
+    (:foreign-key :app-fontbook/entityId))
+
+  (relation :app-fontbook/faceIndexedInEntry
+    (:from :app-fontbook/FontFace)
+    (:to :app-fontbook/CatalogEntry)
+    (:foreign-key :app-fontbook/entityId))
+
+  (relation :app-fontbook/weightModuleProvenance
+    (:from :app-fontbook/WeightRecord)
+    (:to :app-fontbook/ProvenanceArtifact)
+    (:foreign-key :app-fontbook/entityId))
+
+  (relation :app-fontbook/parityCheckVerifiesWeight
+    (:from :app-fontbook/WeightParityCheck)
+    (:to :app-fontbook/WeightRecord)
+    (:foreign-key :app-fontbook/entityId))
+
+  (action :app-fontbook/normalise-face-style
+    (:target :app-fontbook/FontFace)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply normalisation rules to collapse Book, Roman, Normal, Text, and empty style into Regular."))
+
+  (action :app-fontbook/compute-weight
+    (:target :app-fontbook/WeightRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Derive numeric weight from the font binary; set isDeterminable to false and badge 'Weight unknown' when undeterminable."))
+
+  (action :app-fontbook/flag-duplicate-face
+    (:target :app-fontbook/FontFace)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a face as a duplicate installation rather than merging it with its counterpart."))
+
+  (action :app-fontbook/publish-provenance
+    (:target :app-fontbook/ProvenanceArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a compiled WASM artifact as published with its source commit and build timestamp."))
+
+  (action :app-fontbook/run-weight-parity
+    (:target :app-fontbook/WeightParityCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a parity test comparing computed weights against expected catalog values."))
+
+)
