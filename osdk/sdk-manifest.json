@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-fontbook-v1",
+  "ontologyApiName": "networkAwaiAppFontbook",
+  "ontologySha256": "2b7e8bd1eb690af998fa71863431ab69e3b8437b7fe93b998292ba84301fe6c6",
+  "ontologyMetadataSha256": "d2ee7bbc59f59c224a47252a69d884cb6e2f01b608cabb2bd7050b65087f21ba",
+  "sdkTreeSha256": "61dfbeca3e06b4881b6b3764ef063e5cf4992897fc7bc20a38a73475fa9036aa",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ff4cbbd2fdb94dbbd2229f5f624f3f0e8d9922c94bf697154dcd1d3e8b200544"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d9ecb944caf4a8175d5bbb5754c96a2ba68f31004cb4069068e07e95797388e4"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c87fb2b7d1fcb8cac5fb587bd0d853cfcf4d607e6fc720fba115b47f9b056932"
+    },
+    {
+      "path": "sdk/ontology/actions/computeWeight.ts",
+      "sha256": "b12b07c023609eef26b8b6ddcffd98928ec01106822708f196401fca45b95c38"
+    },
+    {
+      "path": "sdk/ontology/actions/flagDuplicateFace.ts",
+      "sha256": "d4b1dbe5ac6a954231b9b4a084253673ce39b2628732826a2d11a07991a49178"
+    },
+    {
+      "path": "sdk/ontology/actions/normaliseFaceStyle.ts",
+      "sha256": "3ce9abcafbc6182d35958562cbd8052161eac8b471ee32cd47fefa194d3c804f"
+    },
+    {
+      "path": "sdk/ontology/actions/publishProvenance.ts",
+      "sha256": "8ae06665e331e9aba666de5d2144f3ae895890656fd8188c7b7fe513cc4d73da"
+    },
+    {
+      "path": "sdk/ontology/actions/runWeightParity.ts",
+      "sha256": "a762f60cd31cfcfed4f3ae6fae31992fcde606b42212c0bd27029385e615bcc8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "af3800357f8581f04bf0ad05e29f5d9162aac5aa1c3082ab2d9a9f2fa13794f2"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "1a5498668e8fbdabd7987110dfe4fc074a6e4040d1fe980c80fbff7c1c6b3dac"
+    },
+    {
+      "path": "sdk/ontology/objects/CatalogEntry.ts",
+      "sha256": "7467bb36323ec108b93c31725d9749593311bc75ffd50cfad871b1f4340755a8"
+    },
+    {
+      "path": "sdk/ontology/objects/FontFace.ts",
+      "sha256": "609042827b468c7718fb97ed80c6a7fd75dec34560e79d8b2b6aed58b9e79898"
+    },
+    {
+      "path": "sdk/ontology/objects/FontFamily.ts",
+      "sha256": "bbda2017ff7313762be008f994c9cc18dc765291797688eca673a70e236c614e"
+    },
+    {
+      "path": "sdk/ontology/objects/ProvenanceArtifact.ts",
+      "sha256": "20dc0db654234623c80dac4c5765ed8ede2dd699eca17a4deb92cead534c3ee2"
+    },
+    {
+      "path": "sdk/ontology/objects/WeightParityCheck.ts",
+      "sha256": "8c03f317004cfe110ffcc279d179d4d8ea36674f95038c583fd24930a82baaad"
+    },
+    {
+      "path": "sdk/ontology/objects/WeightRecord.ts",
+      "sha256": "fa76e7f792d9af5e7703fa34f99328c47c89b3b5323a30e54717e7a3cb8c9173"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
