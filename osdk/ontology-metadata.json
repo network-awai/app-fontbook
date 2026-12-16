@@ -2,7 +2,7 @@
   "actionTypes": {
     "compute-weight": {
       "apiName": "compute-weight",
-      "description": "Derive numeric weight from the font binary; set isDeterminable to false and badge 'Weight unknown' when undeterminable.",
+      "description": "Computes the numeric weight value for a font face using OS/2 or name table extraction.",
       "displayName": "Compute Weight",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "computedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "ComputedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -109,22 +118,40 @@
             }
           }
         },
-        "isDeterminable": {
+        "isWeightUnknown": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDeterminable",
+          "displayName": "IsWeightUnknown",
           "required": true,
           "typeClasses": []
         },
-        "numericWeight": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "NumericWeight",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceMethod": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceMethod",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -145,12 +172,12 @@
           "required": true,
           "typeClasses": []
         },
-        "weightBadge": {
+        "weightValue": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "WeightBadge",
+          "displayName": "WeightValue",
           "required": true,
           "typeClasses": []
         }
@@ -160,7 +187,7 @@
     },
     "flag-duplicate-face": {
       "apiName": "flag-duplicate-face",
-      "description": "Mark a face as a duplicate installation rather than merging it with its counterpart.",
+      "description": "Marks a font face as a duplicate installation to prevent redundant catalog entries.",
       "displayName": "Flag Duplicate Face",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -223,12 +259,12 @@
             }
           }
         },
-        "faceLabel": {
+        "faceFilePath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FaceLabel",
+          "displayName": "FaceFilePath",
           "required": true,
           "typeClasses": []
         },
@@ -267,12 +303,12 @@
             }
           }
         },
-        "installSource": {
+        "installedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "InstallSource",
+          "displayName": "InstalledAt",
           "required": false,
           "typeClasses": []
         },
@@ -282,6 +318,15 @@
           },
           "description": "",
           "displayName": "IsDuplicate",
+          "required": true,
+          "typeClasses": []
+        },
+        "isFlaggedForReview": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFlaggedForReview",
           "required": false,
           "typeClasses": []
         },
@@ -294,22 +339,22 @@
           "required": true,
           "typeClasses": []
         },
-        "registeredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegisteredAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "styleName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StyleName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +381,7 @@
     },
     "normalise-face-style": {
       "apiName": "normalise-face-style",
-      "description": "Apply normalisation rules to collapse Book, Roman, Normal, Text, and empty style into Regular.",
+      "description": "Normalises variant style names (Book, Roman, Normal, Text) to canonical labels.",
       "displayName": "Normalise Face Style",
       "operations": [
         {
@@ -345,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -399,12 +453,12 @@
             }
           }
         },
-        "faceLabel": {
+        "faceFilePath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FaceLabel",
+          "displayName": "FaceFilePath",
           "required": true,
           "typeClasses": []
         },
@@ -443,12 +497,12 @@
             }
           }
         },
-        "installSource": {
+        "installedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "InstallSource",
+          "displayName": "InstalledAt",
           "required": false,
           "typeClasses": []
         },
@@ -458,6 +512,15 @@
           },
           "description": "",
           "displayName": "IsDuplicate",
+          "required": true,
+          "typeClasses": []
+        },
+        "isFlaggedForReview": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFlaggedForReview",
           "required": false,
           "typeClasses": []
         },
@@ -470,22 +533,22 @@
           "required": true,
           "typeClasses": []
         },
-        "registeredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegisteredAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "styleName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StyleName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -512,7 +575,7 @@
     },
     "publish-provenance": {
       "apiName": "publish-provenance",
-      "description": "Mark a compiled WASM artifact as published with its source commit and build timestamp.",
+      "description": "Publishes a provenance artifact with its digest, publication record, and egress posture.",
       "displayName": "Publish Provenance",
       "operations": [
         {
@@ -521,22 +584,22 @@
         }
       ],
       "parameters": {
-        "artifactPath": {
+        "artifactDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactPath",
+          "displayName": "ArtifactDigest",
           "required": true,
           "typeClasses": []
         },
-        "buildTimestamp": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BuildTimestamp",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -628,31 +691,40 @@
             }
           }
         },
-        "isPublished": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPublished",
-          "required": false,
-          "typeClasses": []
-        },
-        "publicationStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicationStatus",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sourceCommitSha": {
+        "publicationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceCommitSha",
+          "displayName": "PublicationDigest",
           "required": true,
+          "typeClasses": []
+        },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -679,8 +751,8 @@
     },
     "run-weight-parity": {
       "apiName": "run-weight-parity",
-      "description": "Execute a parity test comparing computed weights against expected catalog values.",
-      "displayName": "Run Weight Parity Check",
+      "description": "Executes a parity comparison between computed and reference weights for a font family.",
+      "displayName": "Run Weight Parity",
       "operations": [
         {
           "objectTypeApiName": "WeightParityCheck",
@@ -688,13 +760,22 @@
         }
       ],
       "parameters": {
-        "checkResult": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CheckResult",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CheckedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -786,6 +867,15 @@
             }
           }
         },
+        "isParityPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsParityPassed",
+          "required": true,
+          "typeClasses": []
+        },
         "mismatchCount": {
           "dataType": {
             "type": "integer"
@@ -795,22 +885,31 @@
           "required": true,
           "typeClasses": []
         },
-        "ranAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RanAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "totalChecked": {
+        "parityScore": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "TotalChecked",
+          "displayName": "ParityScore",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -838,117 +937,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-fontbook under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CatalogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,12 +1048,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "face",
-          "cardinality": "ONE",
-          "displayName": "face",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FontFace.face-indexed-in-entry.CatalogEntry",
-          "objectTypeApiName": "FontFace",
+          "apiName": "catalogedFamilies",
+          "cardinality": "MANY",
+          "displayName": "catalogedFamilies",
+          "linkTypeRid": "ri.CatalogEntry.catalogs-family.FontFamily",
+          "objectTypeApiName": "FontFamily",
           "status": "ACTIVE"
         }
       ],
@@ -970,7 +1060,7 @@
         "aliases": [],
         "apiName": "CatalogEntry",
         "datasources": [],
-        "description": "A single row in the fontbook catalog keyed by face identity rather than file path.",
+        "description": "A registry entry linking a font family to the ISIC classification and catalog metadata.",
         "displayName": "Catalog Entry",
         "icon": {
           "color": "#2D72D2",
@@ -980,12 +1070,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "catalogKey": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalogKey",
-            "rid": "ri.CatalogEntry.catalogKey",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CatalogEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogDomain": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CatalogDomain",
+            "rid": "ri.CatalogEntry.catalogDomain",
             "status": {
               "type": "active"
             },
@@ -1064,24 +1166,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "indexedAt": {
+          "isicCode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "IndexedAt",
-            "rid": "ri.CatalogEntry.indexedAt",
+            "displayName": "IsicCode",
+            "rid": "ri.CatalogEntry.isicCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sortOrder": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SortOrder",
-            "rid": "ri.CatalogEntry.sortOrder",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CatalogEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.CatalogEntry.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CatalogEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1122,7 +1248,7 @@
     "FontFace": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1135,7 +1261,7 @@
           "cardinality": "ONE",
           "displayName": "family",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FontFamily.family-contains-face.FontFace",
+          "linkTypeRid": "ri.FontFamily.has-font-face.FontFace",
           "objectTypeApiName": "FontFamily",
           "status": "ACTIVE"
         },
@@ -1143,16 +1269,8 @@
           "apiName": "weightRecords",
           "cardinality": "MANY",
           "displayName": "weightRecords",
-          "linkTypeRid": "ri.FontFace.face-has-weight.WeightRecord",
+          "linkTypeRid": "ri.FontFace.has-weight-record.WeightRecord",
           "objectTypeApiName": "WeightRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "catalogEntries",
-          "cardinality": "MANY",
-          "displayName": "catalogEntries",
-          "linkTypeRid": "ri.FontFace.face-indexed-in-entry.CatalogEntry",
-          "objectTypeApiName": "CatalogEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1160,7 +1278,7 @@
         "aliases": [],
         "apiName": "FontFace",
         "datasources": [],
-        "description": "A specific face identified by family plus style, not by file path; duplicates are surfaced rather than merged.",
+        "description": "A specific face within a family defined by family plus normalised style; deduplicated across duplicate installations.",
         "displayName": "Font Face",
         "icon": {
           "color": "#2D72D2",
@@ -1170,6 +1288,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FontFace.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1218,12 +1348,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "faceLabel": {
+          "faceFilePath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FaceLabel",
-            "rid": "ri.FontFace.faceLabel",
+            "displayName": "FaceFilePath",
+            "rid": "ri.FontFace.faceFilePath",
             "status": {
               "type": "active"
             },
@@ -1242,12 +1372,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "installSource": {
+          "installedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "InstallSource",
-            "rid": "ri.FontFace.installSource",
+            "displayName": "InstalledAt",
+            "rid": "ri.FontFace.installedAt",
             "status": {
               "type": "active"
             },
@@ -1266,6 +1396,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isFlaggedForReview": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFlaggedForReview",
+            "rid": "ri.FontFace.isFlaggedForReview",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "normalisedStyle": {
             "dataType": {
               "type": "string"
@@ -1278,24 +1420,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.FontFace.registeredAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FontFace.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "styleName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StyleName",
-            "rid": "ri.FontFace.styleName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FontFace.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1336,7 +1478,7 @@
     "FontFamily": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1348,8 +1490,44 @@
           "apiName": "faces",
           "cardinality": "MANY",
           "displayName": "faces",
-          "linkTypeRid": "ri.FontFamily.family-contains-face.FontFace",
+          "linkTypeRid": "ri.FontFamily.has-font-face.FontFace",
           "objectTypeApiName": "FontFace",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "catalogEntry",
+          "cardinality": "ONE",
+          "displayName": "catalogEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CatalogEntry.catalogs-family.FontFamily",
+          "objectTypeApiName": "CatalogEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "family",
+          "cardinality": "ONE",
+          "displayName": "family",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WeightParityCheck.checks-parity-of.FontFamily",
+          "objectTypeApiName": "WeightParityCheck",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-fontbook-to-repository-anchor.FontFamily",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-fontbook-to-canonical-parent.FontFamily",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1357,7 +1535,7 @@
         "aliases": [],
         "apiName": "FontFamily",
         "datasources": [],
-        "description": "A top-level grouping of related typefaces sharing a common design lineage.",
+        "description": "A top-level font family grouping multiple faces by shared design lineage.",
         "displayName": "Font Family",
         "icon": {
           "color": "#2D72D2",
@@ -1367,6 +1545,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FontFamily.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1475,12 +1665,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FontFamily.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "releaseYear": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "ReleaseYear",
             "rid": "ri.FontFamily.releaseYear",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FontFamily.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1521,7 +1735,7 @@
     "ProvenanceArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1530,11 +1744,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "weightRecord",
-          "cardinality": "ONE",
-          "displayName": "weightRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WeightRecord.weight-module-provenance.ProvenanceArtifact",
+          "apiName": "provenanceRecords",
+          "cardinality": "MANY",
+          "displayName": "provenanceRecords",
+          "linkTypeRid": "ri.ProvenanceArtifact.provenance-for-artifact.WeightRecord",
           "objectTypeApiName": "WeightRecord",
           "status": "ACTIVE"
         }
@@ -1543,7 +1756,7 @@
         "aliases": [],
         "apiName": "ProvenanceArtifact",
         "datasources": [],
-        "description": "Build and publication provenance metadata for a compiled WASM weight module.",
+        "description": "Provenance record binding a WASM computation to its source, publication, and validation state.",
         "displayName": "Provenance Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1553,24 +1766,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactPath": {
+          "artifactDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactPath",
-            "rid": "ri.ProvenanceArtifact.artifactPath",
+            "displayName": "ArtifactDigest",
+            "rid": "ri.ProvenanceArtifact.artifactDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "buildTimestamp": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "BuildTimestamp",
-            "rid": "ri.ProvenanceArtifact.buildTimestamp",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProvenanceArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1637,36 +1850,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.ProvenanceArtifact.isPublished",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProvenanceArtifact.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationStatus": {
+          "publicationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationStatus",
-            "rid": "ri.ProvenanceArtifact.publicationStatus",
+            "displayName": "PublicationDigest",
+            "rid": "ri.ProvenanceArtifact.publicationDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceCommitSha": {
+          "publishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublishedAt",
+            "rid": "ri.ProvenanceArtifact.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceCommitSha",
-            "rid": "ri.ProvenanceArtifact.sourceCommitSha",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProvenanceArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1707,7 +1932,7 @@
     "WeightParityCheck": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1716,11 +1941,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "checkedWeights",
+          "apiName": "parityChecks",
           "cardinality": "MANY",
-          "displayName": "checkedWeights",
-          "linkTypeRid": "ri.WeightParityCheck.parity-check-verifies-weight.WeightRecord",
-          "objectTypeApiName": "WeightRecord",
+          "displayName": "parityChecks",
+          "linkTypeRid": "ri.WeightParityCheck.checks-parity-of.FontFamily",
+          "objectTypeApiName": "FontFamily",
           "status": "ACTIVE"
         }
       ],
@@ -1728,7 +1953,7 @@
         "aliases": [],
         "apiName": "WeightParityCheck",
         "datasources": [],
-        "description": "A test run verifying that computed weights match expected values across the catalog.",
+        "description": "Result of a parity comparison between computed weights and reference weights for a font family.",
         "displayName": "Weight Parity Check",
         "icon": {
           "color": "#2D72D2",
@@ -1738,12 +1963,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "checkResult": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CheckResult",
-            "rid": "ri.WeightParityCheck.checkResult",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WeightParityCheck.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CheckedAt",
+            "rid": "ri.WeightParityCheck.checkedAt",
             "status": {
               "type": "active"
             },
@@ -1810,6 +2047,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isParityPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsParityPassed",
+            "rid": "ri.WeightParityCheck.isParityPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "mismatchCount": {
             "dataType": {
               "type": "integer"
@@ -1822,24 +2071,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ranAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RanAt",
-            "rid": "ri.WeightParityCheck.ranAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WeightParityCheck.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalChecked": {
+          "parityScore": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "TotalChecked",
-            "rid": "ri.WeightParityCheck.totalChecked",
+            "displayName": "ParityScore",
+            "rid": "ri.WeightParityCheck.parityScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WeightParityCheck.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1880,7 +2141,7 @@
     "WeightRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1893,25 +2154,17 @@
           "cardinality": "ONE",
           "displayName": "face",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FontFace.face-has-weight.WeightRecord",
+          "linkTypeRid": "ri.FontFace.has-weight-record.WeightRecord",
           "objectTypeApiName": "FontFace",
           "status": "ACTIVE"
         },
         {
-          "apiName": "provenanceArtifacts",
-          "cardinality": "MANY",
-          "displayName": "provenanceArtifacts",
-          "linkTypeRid": "ri.WeightRecord.weight-module-provenance.ProvenanceArtifact",
-          "objectTypeApiName": "ProvenanceArtifact",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parityCheck",
+          "apiName": "weightRecord",
           "cardinality": "ONE",
-          "displayName": "parityCheck",
+          "displayName": "weightRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WeightParityCheck.parity-check-verifies-weight.WeightRecord",
-          "objectTypeApiName": "WeightParityCheck",
+          "linkTypeRid": "ri.ProvenanceArtifact.provenance-for-artifact.WeightRecord",
+          "objectTypeApiName": "ProvenanceArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1919,7 +2172,7 @@
         "aliases": [],
         "apiName": "WeightRecord",
         "datasources": [],
-        "description": "A numeric weight entry for a face; undeterminable weight is nil, never guessed as 400.",
+        "description": "Numeric weight value for a font face; nil weight is represented as absent rather than guessed.",
         "displayName": "Weight Record",
         "icon": {
           "color": "#2D72D2",
@@ -1929,6 +2182,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WeightRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "computedAt": {
             "dataType": {
               "type": "timestamp"
@@ -2001,24 +2266,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDeterminable": {
+          "isWeightUnknown": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDeterminable",
-            "rid": "ri.WeightRecord.isDeterminable",
+            "displayName": "IsWeightUnknown",
+            "rid": "ri.WeightRecord.isWeightUnknown",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "numericWeight": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "NumericWeight",
-            "rid": "ri.WeightRecord.numericWeight",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WeightRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WeightRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceMethod": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceMethod",
+            "rid": "ri.WeightRecord.sourceMethod",
             "status": {
               "type": "active"
             },
@@ -2049,12 +2338,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "weightBadge": {
+          "weightValue": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "WeightBadge",
-            "rid": "ri.WeightRecord.weightBadge",
+            "displayName": "WeightValue",
+            "rid": "ri.WeightRecord.weightValue",
             "status": {
               "type": "active"
             },
@@ -2067,54 +2356,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appFontbookGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "appFontbookGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-fontbook-to-repository-anchor.FontFamily",
+          "objectTypeApiName": "FontFamily",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appFontbookDomainItems",
+          "cardinality": "MANY",
+          "displayName": "appFontbookDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-fontbook-to-canonical-parent.FontFamily",
+          "objectTypeApiName": "FontFamily",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppFontbook",
-    "description": "Ontology for cataloguing font families, faces, weights, and provenance within the mokuroku font-book application, enforcing normalisation and deduplication invariants.",
+    "description": "Ontology for cataloguing font families, faces, weight records, and provenance artifacts within the Font Book application on mokuroku.",
     "displayName": "Font Book Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-fontbook-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

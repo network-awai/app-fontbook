@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WeightRecord } from './WeightRecord.js';
+import type { FontFamily } from './FontFamily.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,38 @@ import type {
 
 export namespace WeightParityCheck {
   export type PropertyKeys =
-    | 'checkResult'
+    | 'canonicalTargetId'
+    | 'checkedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isParityPassed'
     | 'mismatchCount'
-    | 'ranAt'
-    | 'totalChecked'
+    | 'ontologyVerificationState'
+    | 'parityScore'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly checkedWeights: WeightRecord.ObjectSet;
+    readonly parityChecks: FontFamily.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckResult'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkResult: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CheckedAt'
+     */
+    readonly checkedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace WeightParityCheck {
     /**
      *   property status: active
      *
+     *   display name: 'IsParityPassed'
+     */
+    readonly isParityPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'MismatchCount'
      */
     readonly mismatchCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RanAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ranAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalChecked'
+     *   display name: 'ParityScore'
      */
-    readonly totalChecked: $PropType['integer'] | undefined;
+    readonly parityScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface WeightParityCheck extends $ObjectTypeDefinition {
     strictProps: WeightParityCheck.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WeightParityCheck';
-    description: 'A test run verifying that computed weights match expected values across the catalog.';
+    description: 'Result of a parity comparison between computed weights and reference weights for a font family.';
     displayName: 'Weight Parity Check';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface WeightParityCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      checkedWeights: $ObjectMetadata.Link<WeightRecord, true>;
+      parityChecks: $ObjectMetadata.Link<FontFamily, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,15 @@ export interface WeightParityCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CheckResult'
+       *   display name: 'CanonicalTargetId'
        */
-      checkResult: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CheckedAt'
+       */
+      checkedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface WeightParityCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsParityPassed'
+       */
+      isParityPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'MismatchCount'
        */
       mismatchCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RanAt'
+       *   display name: 'OntologyVerificationState'
        */
-      ranAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalChecked'
+       *   display name: 'ParityScore'
        */
-      totalChecked: $PropertyDef<'integer', 'nullable', 'single'>;
+      parityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

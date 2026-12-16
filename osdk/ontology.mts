@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-fontbook under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objFontFamily = defineObject({
   apiName: "FontFamily",
   displayName: "Font Family",
   pluralDisplayName: "Font Familys",
-  description: "A top-level grouping of related typefaces sharing a common design lineage.",
+  description: "A top-level font family grouping multiple faces by shared design lineage.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -95,10 +139,13 @@ export const objFontFamily = defineObject({
     releaseYear: int(),
     isSystemFont: bool(),
     lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,22 +155,24 @@ export const objFontFace = defineObject({
   apiName: "FontFace",
   displayName: "Font Face",
   pluralDisplayName: "Font Faces",
-  description: "A specific face identified by family plus style, not by file path; duplicates are surfaced rather than merged.",
+  description: "A specific face within a family defined by family plus normalised style; deduplicated across duplicate installations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    faceLabel: str(),
-    styleName: str(),
     normalisedStyle: str(),
-    installSource: str(),
     isDuplicate: bool(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    faceFilePath: str(),
+    installedAt: ts(),
+    isFlaggedForReview: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,44 +182,23 @@ export const objWeightRecord = defineObject({
   apiName: "WeightRecord",
   displayName: "Weight Record",
   pluralDisplayName: "Weight Records",
-  description: "A numeric weight entry for a face; undeterminable weight is nil, never guessed as 400.",
+  description: "Numeric weight value for a font face; nil weight is represented as absent rather than guessed.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    numericWeight: int(),
-    weightBadge: str(),
-    isDeterminable: bool(),
+    weightValue: int(),
+    isWeightUnknown: bool(),
     computedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objProvenanceArtifact = defineObject({
-  apiName: "ProvenanceArtifact",
-  displayName: "Provenance Artifact",
-  pluralDisplayName: "Provenance Artifacts",
-  description: "Build and publication provenance metadata for a compiled WASM weight module.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    artifactPath: str(),
-    sourceCommitSha: str(),
-    buildTimestamp: ts(),
-    publicationStatus: str(),
-    isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sourceMethod: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,20 +208,48 @@ export const objCatalogEntry = defineObject({
   apiName: "CatalogEntry",
   displayName: "Catalog Entry",
   pluralDisplayName: "Catalog Entrys",
-  description: "A single row in the fontbook catalog keyed by face identity rather than file path.",
+  description: "A registry entry linking a font family to the ISIC classification and catalog metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    catalogKey: str(),
-    sortOrder: int(),
+    isicCode: str(),
+    catalogDomain: str(),
     entryStatus: str(),
-    indexedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objProvenanceArtifact = defineObject({
+  apiName: "ProvenanceArtifact",
+  displayName: "Provenance Artifact",
+  pluralDisplayName: "Provenance Artifacts",
+  description: "Provenance record binding a WASM computation to its source, publication, and validation state.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    artifactDigest: str(),
+    publicationDigest: str(),
+    publishedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,27 +259,30 @@ export const objWeightParityCheck = defineObject({
   apiName: "WeightParityCheck",
   displayName: "Weight Parity Check",
   pluralDisplayName: "Weight Parity Checks",
-  description: "A test run verifying that computed weights match expected values across the catalog.",
+  description: "Result of a parity comparison between computed weights and reference weights for a font family.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    checkResult: str(),
+    parityScore: dbl(),
+    isParityPassed: bool(),
     mismatchCount: int(),
-    totalChecked: int(),
-    ranAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    checkedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkFamilyContainsFace = defineLink({
-  apiName: "familyContainsFace",
+export const linkHasFontFace = defineLink({
+  apiName: "hasFontFace",
   one: {
     object: objFontFamily,
     metadata: {
@@ -245,8 +304,8 @@ export const linkFamilyContainsFace = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFaceHasWeight = defineLink({
-  apiName: "faceHasWeight",
+export const linkHasWeightRecord = defineLink({
+  apiName: "hasWeightRecord",
   one: {
     object: objFontFace,
     metadata: {
@@ -268,42 +327,42 @@ export const linkFaceHasWeight = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFaceIndexedInEntry = defineLink({
-  apiName: "faceIndexedInEntry",
+export const linkCatalogsFamily = defineLink({
+  apiName: "catalogsFamily",
   one: {
-    object: objFontFace,
+    object: objCatalogEntry,
     metadata: {
-      apiName: "catalogEntries",
-      displayName: "catalogEntries",
-      pluralDisplayName: "catalogEntries",
+      apiName: "catalogedFamilies",
+      displayName: "catalogedFamilies",
+      pluralDisplayName: "catalogedFamilies",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCatalogEntry,
+    object: objFontFamily,
     metadata: {
-      apiName: "face",
-      displayName: "face",
-      pluralDisplayName: "face",
+      apiName: "catalogEntry",
+      displayName: "catalogEntry",
+      pluralDisplayName: "catalogEntry",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWeightModuleProvenance = defineLink({
-  apiName: "weightModuleProvenance",
+export const linkProvenanceForArtifact = defineLink({
+  apiName: "provenanceForArtifact",
   one: {
-    object: objWeightRecord,
+    object: objProvenanceArtifact,
     metadata: {
-      apiName: "provenanceArtifacts",
-      displayName: "provenanceArtifacts",
-      pluralDisplayName: "provenanceArtifacts",
+      apiName: "provenanceRecords",
+      displayName: "provenanceRecords",
+      pluralDisplayName: "provenanceRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objProvenanceArtifact,
+    object: objWeightRecord,
     metadata: {
       apiName: "weightRecord",
       displayName: "weightRecord",
@@ -314,59 +373,86 @@ export const linkWeightModuleProvenance = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkParityCheckVerifiesWeight = defineLink({
-  apiName: "parityCheckVerifiesWeight",
+export const linkChecksParityOf = defineLink({
+  apiName: "checksParityOf",
   one: {
     object: objWeightParityCheck,
     metadata: {
-      apiName: "checkedWeights",
-      displayName: "checkedWeights",
-      pluralDisplayName: "checkedWeights",
+      apiName: "parityChecks",
+      displayName: "parityChecks",
+      pluralDisplayName: "parityChecks",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objWeightRecord,
+    object: objFontFamily,
     metadata: {
-      apiName: "parityCheck",
-      displayName: "parityCheck",
-      pluralDisplayName: "parityCheck",
+      apiName: "family",
+      displayName: "family",
+      pluralDisplayName: "family",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionNormaliseFaceStyle = defineCreateObjectAction({
-  objectType: objFontFace,
-  apiName: "normalise-face-style",
-  displayName: "Normalise Face Style",
-  description: "Apply normalisation rules to collapse Book, Roman, Normal, Text, and empty style into Regular.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    faceLabel: reqStr(),
-    styleName: reqStr(),
-    normalisedStyle: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "appFontbookToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "appFontbookGovernedRecords",
+      displayName: "appFontbookGovernedRecords",
+      pluralDisplayName: "appFontbookGovernedRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objFontFamily,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "appFontbookToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "appFontbookDomainItems",
+      displayName: "appFontbookDomainItems",
+      pluralDisplayName: "appFontbookDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFontFamily,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionComputeWeight = defineCreateObjectAction({
   objectType: objWeightRecord,
   apiName: "compute-weight",
   displayName: "Compute Weight",
-  description: "Derive numeric weight from the font binary; set isDeterminable to false and badge 'Weight unknown' when undeterminable.",
+  description: "Computes the numeric weight value for a font face using OS/2 or name table extraction.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    numericWeight: reqInt(),
-    weightBadge: reqStr(),
-    isDeterminable: reqBool(),
+    weightValue: reqInt(),
+    isWeightUnknown: reqBool(),
+    computedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -379,13 +465,32 @@ export const actionFlagDuplicateFace = defineCreateObjectAction({
   objectType: objFontFace,
   apiName: "flag-duplicate-face",
   displayName: "Flag Duplicate Face",
-  description: "Mark a face as a duplicate installation rather than merging it with its counterpart.",
+  description: "Marks a font face as a duplicate installation to prevent redundant catalog entries.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    faceLabel: reqStr(),
-    styleName: reqStr(),
     normalisedStyle: reqStr(),
+    isDuplicate: reqBool(),
+    faceFilePath: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionNormaliseFaceStyle = defineCreateObjectAction({
+  objectType: objFontFace,
+  apiName: "normalise-face-style",
+  displayName: "Normalise Face Style",
+  description: "Normalises variant style names (Book, Roman, Normal, Text) to canonical labels.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    normalisedStyle: reqStr(),
+    isDuplicate: reqBool(),
+    faceFilePath: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -398,13 +503,13 @@ export const actionPublishProvenance = defineCreateObjectAction({
   objectType: objProvenanceArtifact,
   apiName: "publish-provenance",
   displayName: "Publish Provenance",
-  description: "Mark a compiled WASM artifact as published with its source commit and build timestamp.",
+  description: "Publishes a provenance artifact with its digest, publication record, and egress posture.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    artifactPath: reqStr(),
-    sourceCommitSha: reqStr(),
-    buildTimestamp: reqTs(),
+    artifactDigest: reqStr(),
+    publicationDigest: reqStr(),
+    publishedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,14 +521,14 @@ export const actionPublishProvenance = defineCreateObjectAction({
 export const actionRunWeightParity = defineCreateObjectAction({
   objectType: objWeightParityCheck,
   apiName: "run-weight-parity",
-  displayName: "Run Weight Parity Check",
-  description: "Execute a parity test comparing computed weights against expected catalog values.",
+  displayName: "Run Weight Parity",
+  description: "Executes a parity comparison between computed and reference weights for a font family.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    checkResult: reqStr(),
+    parityScore: reqDbl(),
+    isParityPassed: reqBool(),
     mismatchCount: reqInt(),
-    totalChecked: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

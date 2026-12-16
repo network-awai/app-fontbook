@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for network-awai/app-fontbook
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.appfontbook.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-fontbook")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 1654)
+    (:md/sha256 "e59009757cee85728058a7343aaabfa136cbb20485b0d4a261962bc8b543b122"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/fontbook-weight-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2903)
+    (:md/sha256 "2d0d5403530ccd779a5fa4e46e15953ed4889e3525bcbd6f58af430b58d8413b"))
+
+)
