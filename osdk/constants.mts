@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-fontbook
 export const ONTOLOGY_NAMESPACE = "network.awai.appfontbook" as const;
 export const ONTOLOGY_API_NAME = "networkAwaiAppFontbook" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Font Book Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for cataloguing font families, faces, weights, and provenance within the mokuroku font-book application, enforcing normalisation and deduplication invariants." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for cataloguing font families, faces, weight records, and provenance artifacts within the Font Book application on mokuroku." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "appFontbookToRepositoryAnchor",
+    "fromObject": "FontFamily",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "appFontbookToCanonicalParent",
+    "fromObject": "FontFamily",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
 export const SDK_PACKAGE_NAME = "@itonami/app-fontbook-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -20,20 +42,20 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "FontFamily": "entityId",
   "FontFace": "entityId",
   "WeightRecord": "entityId",
-  "ProvenanceArtifact": "entityId",
   "CatalogEntry": "entityId",
+  "ProvenanceArtifact": "entityId",
   "WeightParityCheck": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
-  "normalise-face-style": {
-    "objectType": "FontFace",
-    "primaryKey": "entityId"
-  },
   "compute-weight": {
     "objectType": "WeightRecord",
     "primaryKey": "entityId"
   },
   "flag-duplicate-face": {
+    "objectType": "FontFace",
+    "primaryKey": "entityId"
+  },
+  "normalise-face-style": {
     "objectType": "FontFace",
     "primaryKey": "entityId"
   },

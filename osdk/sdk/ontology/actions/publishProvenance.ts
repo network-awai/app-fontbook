@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishProvenance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactPath: {
-      displayName: 'ArtifactPath';
+    artifactDigest: {
+      displayName: 'ArtifactDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    buildTimestamp: {
-      displayName: 'BuildTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,22 +53,28 @@ export namespace publishProvenance {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    publicationStatus: {
-      displayName: 'PublicationStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sourceCommitSha: {
-      displayName: 'SourceCommitSha';
+    publicationDigest: {
+      displayName: 'PublicationDigest';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    publishedAt: {
+      displayName: 'PublishedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +92,12 @@ export namespace publishProvenance {
   };
 
   /**
-   * Mark a compiled WASM artifact as published with its source commit and build timestamp.
+   * Publishes a provenance artifact with its digest, publication record, and egress posture.
    */
   export interface Params {
-    readonly artifactPath: ActionParam.PrimitiveType<'string'>;
+    readonly artifactDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly buildTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +109,13 @@ export namespace publishProvenance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publicationStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly publicationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceCommitSha: ActionParam.PrimitiveType<'string'>;
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace publishProvenance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a compiled WASM artifact as published with its source commit and build timestamp.
+     * Publishes a provenance artifact with its digest, publication record, and egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishProvenance.Params,
@@ -132,29 +140,30 @@ export namespace publishProvenance {
 }
 
 /**
- * Mark a compiled WASM artifact as published with its source commit and build timestamp.
+ * Publishes a provenance artifact with its digest, publication record, and egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactPath
- * @param {ActionParam.PrimitiveType<"timestamp">} buildTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} artifactDigest
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} [publicationStatus]
- * @param {ActionParam.PrimitiveType<"string">} sourceCommitSha
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} publicationDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishProvenance extends ActionDefinition<publishProvenance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishProvenance';
-    description: 'Mark a compiled WASM artifact as published with its source commit and build timestamp.';
+    description: 'Publishes a provenance artifact with its digest, publication record, and egress posture.';
     displayName: 'Publish Provenance';
     modifiedEntities: {
       ProvenanceArtifact: {

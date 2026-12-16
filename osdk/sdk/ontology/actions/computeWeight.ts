@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeWeight {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     computedAt: {
       displayName: 'ComputedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     createdAt: {
@@ -47,17 +53,29 @@ export namespace computeWeight {
       nullable: false;
       type: 'string';
     };
-    isDeterminable: {
-      displayName: 'IsDeterminable';
+    isWeightUnknown: {
+      displayName: 'IsWeightUnknown';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    numericWeight: {
-      displayName: 'NumericWeight';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceMethod: {
+      displayName: 'SourceMethod';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -71,19 +89,21 @@ export namespace computeWeight {
       nullable: false;
       type: 'string';
     };
-    weightBadge: {
-      displayName: 'WeightBadge';
+    weightValue: {
+      displayName: 'WeightValue';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
   };
 
   /**
-   * Derive numeric weight from the font binary; set isDeterminable to false and badge 'Weight unknown' when undeterminable.
+   * Computes the numeric weight value for a font face using OS/2 or name table extraction.
    */
   export interface Params {
-    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly computedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,21 +115,25 @@ export namespace computeWeight {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeterminable: ActionParam.PrimitiveType<'boolean'>;
+    readonly isWeightUnknown: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly numericWeight: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceMethod?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly weightBadge: ActionParam.PrimitiveType<'string'>;
+    readonly weightValue: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Derive numeric weight from the font binary; set isDeterminable to false and badge 'Weight unknown' when undeterminable.
+     * Computes the numeric weight value for a font face using OS/2 or name table extraction.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeWeight.Params,
@@ -124,28 +148,31 @@ export namespace computeWeight {
 }
 
 /**
- * Derive numeric weight from the font binary; set isDeterminable to false and badge 'Weight unknown' when undeterminable.
+ * Computes the numeric weight value for a font face using OS/2 or name table extraction.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} computedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isDeterminable
- * @param {ActionParam.PrimitiveType<"integer">} numericWeight
+ * @param {ActionParam.PrimitiveType<"boolean">} isWeightUnknown
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sourceMethod]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} weightBadge
+ * @param {ActionParam.PrimitiveType<"integer">} weightValue
  */
 export interface computeWeight extends ActionDefinition<computeWeight.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeWeight';
-    description: "Derive numeric weight from the font binary; set isDeterminable to false and badge 'Weight unknown' when undeterminable.";
+    description: 'Computes the numeric weight value for a font face using OS/2 or name table extraction.';
     displayName: 'Compute Weight';
     modifiedEntities: {
       WeightRecord: {

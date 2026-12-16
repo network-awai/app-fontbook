@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FontFace } from './FontFace.js';
 import type { ProvenanceArtifact } from './ProvenanceArtifact.js';
-import type { WeightParityCheck } from './WeightParityCheck.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,25 +18,33 @@ import type {
 
 export namespace WeightRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'computedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDeterminable'
-    | 'numericWeight'
+    | 'isWeightUnknown'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceMethod'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weightBadge';
+    | 'weightValue';
 
   export interface Links {
     readonly face: $SingleLinkAccessor<FontFace>;
-    readonly parityCheck: $SingleLinkAccessor<WeightParityCheck>;
-    readonly provenanceArtifacts: ProvenanceArtifact.ObjectSet;
+    readonly weightRecord: $SingleLinkAccessor<ProvenanceArtifact>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,15 +84,27 @@ export namespace WeightRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeterminable'
+     *   display name: 'IsWeightUnknown'
      */
-    readonly isDeterminable: $PropType['boolean'] | undefined;
+    readonly isWeightUnknown: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NumericWeight'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly numericWeight: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceMethod'
+     */
+    readonly sourceMethod: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +120,9 @@ export namespace WeightRecord {
     /**
      *   property status: active
      *
-     *   display name: 'WeightBadge'
+     *   display name: 'WeightValue'
      */
-    readonly weightBadge: $PropType['string'] | undefined;
+    readonly weightValue: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -134,7 +153,7 @@ export interface WeightRecord extends $ObjectTypeDefinition {
     strictProps: WeightRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WeightRecord';
-    description: 'A numeric weight entry for a face; undeterminable weight is nil, never guessed as 400.';
+    description: 'Numeric weight value for a font face; nil weight is represented as absent rather than guessed.';
     displayName: 'Weight Record';
     icon: {
       type: 'blueprint';
@@ -143,20 +162,25 @@ export interface WeightRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       face: $ObjectMetadata.Link<FontFace, false>;
-      parityCheck: $ObjectMetadata.Link<WeightParityCheck, false>;
-      provenanceArtifacts: $ObjectMetadata.Link<ProvenanceArtifact, true>;
+      weightRecord: $ObjectMetadata.Link<ProvenanceArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +220,27 @@ export interface WeightRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeterminable'
+       *   display name: 'IsWeightUnknown'
        */
-      isDeterminable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isWeightUnknown: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NumericWeight'
+       *   display name: 'OntologyVerificationState'
        */
-      numericWeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceMethod'
+       */
+      sourceMethod: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,9 +256,9 @@ export interface WeightRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WeightBadge'
+       *   display name: 'WeightValue'
        */
-      weightBadge: $PropertyDef<'string', 'nullable', 'single'>;
+      weightValue: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.WeightRecord';
     status: 'ACTIVE';

@@ -2,6 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FontFace } from './FontFace.js';
+import type { CatalogEntry } from './CatalogEntry.js';
+import type { WeightParityCheck } from './WeightParityCheck.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +21,7 @@ import type {
 
 export namespace FontFamily {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'designer'
     | 'egressPermitted'
@@ -26,15 +31,27 @@ export namespace FontFamily {
     | 'governanceStatus'
     | 'isSystemFont'
     | 'lastModified'
+    | 'ontologyVerificationState'
     | 'releaseYear'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly catalogEntry: $SingleLinkAccessor<CatalogEntry>;
     readonly faces: FontFace.ObjectSet;
+    readonly family: $SingleLinkAccessor<WeightParityCheck>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +109,21 @@ export namespace FontFamily {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ReleaseYear'
      */
     readonly releaseYear: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +166,7 @@ export interface FontFamily extends $ObjectTypeDefinition {
     strictProps: FontFamily.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FontFamily';
-    description: 'A top-level grouping of related typefaces sharing a common design lineage.';
+    description: 'A top-level font family grouping multiple faces by shared design lineage.';
     displayName: 'Font Family';
     icon: {
       type: 'blueprint';
@@ -146,18 +175,28 @@ export interface FontFamily extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      catalogEntry: $ObjectMetadata.Link<CatalogEntry, false>;
       faces: $ObjectMetadata.Link<FontFace, true>;
+      family: $ObjectMetadata.Link<WeightParityCheck, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +254,21 @@ export interface FontFamily extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ReleaseYear'
        */
       releaseYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

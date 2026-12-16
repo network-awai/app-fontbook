@@ -14,6 +14,8 @@ export {
   CatalogEntry,
   FontFace,
   FontFamily,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ProvenanceArtifact,
   WeightParityCheck,
   WeightRecord,

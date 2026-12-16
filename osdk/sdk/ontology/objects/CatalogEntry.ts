@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FontFace } from './FontFace.js';
+import type { FontFamily } from './FontFamily.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,38 @@ import type {
 
 export namespace CatalogEntry {
   export type PropertyKeys =
-    | 'catalogKey'
+    | 'canonicalTargetId'
+    | 'catalogDomain'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'entryStatus'
     | 'executionMode'
     | 'governanceStatus'
-    | 'indexedAt'
-    | 'sortOrder'
+    | 'isicCode'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly face: $SingleLinkAccessor<FontFace>;
+    readonly catalogedFamilies: FontFamily.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogKey'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogKey: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogDomain'
+     */
+    readonly catalogDomain: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +88,27 @@ export namespace CatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IndexedAt'
+     *   display name: 'IsicCode'
      */
-    readonly indexedAt: $PropType['timestamp'] | undefined;
+    readonly isicCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SortOrder'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sortOrder: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface CatalogEntry extends $ObjectTypeDefinition {
     strictProps: CatalogEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CatalogEntry';
-    description: 'A single row in the fontbook catalog keyed by face identity rather than file path.';
+    description: 'A registry entry linking a font family to the ISIC classification and catalog metadata.';
     displayName: 'Catalog Entry';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface CatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      face: $ObjectMetadata.Link<FontFace, false>;
+      catalogedFamilies: $ObjectMetadata.Link<FontFamily, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,15 @@ export interface CatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogKey'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogKey: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogDomain'
+       */
+      catalogDomain: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +223,27 @@ export interface CatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IndexedAt'
+       *   display name: 'IsicCode'
        */
-      indexedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SortOrder'
+       *   display name: 'OntologyVerificationState'
        */
-      sortOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

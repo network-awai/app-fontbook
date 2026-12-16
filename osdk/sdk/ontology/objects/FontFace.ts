@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FontFamily } from './FontFamily.js';
 import type { WeightRecord } from './WeightRecord.js';
-import type { CatalogEntry } from './CatalogEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +18,34 @@ import type {
 
 export namespace FontFace {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'faceLabel'
+    | 'faceFilePath'
     | 'governanceStatus'
-    | 'installSource'
+    | 'installedAt'
     | 'isDuplicate'
+    | 'isFlaggedForReview'
     | 'normalisedStyle'
-    | 'registeredAt'
-    | 'styleName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogEntries: CatalogEntry.ObjectSet;
     readonly family: $SingleLinkAccessor<FontFamily>;
     readonly weightRecords: WeightRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +73,9 @@ export namespace FontFace {
     /**
      *   property status: active
      *
-     *   display name: 'FaceLabel'
+     *   display name: 'FaceFilePath'
      */
-    readonly faceLabel: $PropType['string'] | undefined;
+    readonly faceFilePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +85,9 @@ export namespace FontFace {
     /**
      *   property status: active
      *
-     *   display name: 'InstallSource'
+     *   display name: 'InstalledAt'
      */
-    readonly installSource: $PropType['string'] | undefined;
+    readonly installedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -91,21 +97,27 @@ export namespace FontFace {
     /**
      *   property status: active
      *
+     *   display name: 'IsFlaggedForReview'
+     */
+    readonly isFlaggedForReview: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NormalisedStyle'
      */
     readonly normalisedStyle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StyleName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly styleName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +160,7 @@ export interface FontFace extends $ObjectTypeDefinition {
     strictProps: FontFace.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FontFace';
-    description: 'A specific face identified by family plus style, not by file path; duplicates are surfaced rather than merged.';
+    description: 'A specific face within a family defined by family plus normalised style; deduplicated across duplicate installations.';
     displayName: 'Font Face';
     icon: {
       type: 'blueprint';
@@ -157,13 +169,12 @@ export interface FontFace extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogEntries: $ObjectMetadata.Link<CatalogEntry, true>;
       family: $ObjectMetadata.Link<FontFamily, false>;
       weightRecords: $ObjectMetadata.Link<WeightRecord, true>;
     };
@@ -171,6 +182,12 @@ export interface FontFace extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,9 +215,9 @@ export interface FontFace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FaceLabel'
+       *   display name: 'FaceFilePath'
        */
-      faceLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      faceFilePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +227,9 @@ export interface FontFace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstallSource'
+       *   display name: 'InstalledAt'
        */
-      installSource: $PropertyDef<'string', 'nullable', 'single'>;
+      installedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,21 +239,27 @@ export interface FontFace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsFlaggedForReview'
+       */
+      isFlaggedForReview: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NormalisedStyle'
        */
       normalisedStyle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StyleName'
+       *   display name: 'RepositoryAnchorId'
        */
-      styleName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

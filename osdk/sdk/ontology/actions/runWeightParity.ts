@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runWeightParity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkResult: {
-      displayName: 'CheckResult';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    checkedAt: {
+      displayName: 'CheckedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,23 +53,35 @@ export namespace runWeightParity {
       nullable: false;
       type: 'string';
     };
+    isParityPassed: {
+      displayName: 'IsParityPassed';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     mismatchCount: {
       displayName: 'MismatchCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    ranAt: {
-      displayName: 'RanAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    totalChecked: {
-      displayName: 'TotalChecked';
+    parityScore: {
+      displayName: 'ParityScore';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,12 @@ export namespace runWeightParity {
   };
 
   /**
-   * Execute a parity test comparing computed weights against expected catalog values.
+   * Executes a parity comparison between computed and reference weights for a font family.
    */
   export interface Params {
-    readonly checkResult: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly checkedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +115,15 @@ export namespace runWeightParity {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isParityPassed: ActionParam.PrimitiveType<'boolean'>;
+
     readonly mismatchCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly ranAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalChecked: ActionParam.PrimitiveType<'integer'>;
+    readonly parityScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace runWeightParity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute a parity test comparing computed weights against expected catalog values.
+     * Executes a parity comparison between computed and reference weights for a font family.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runWeightParity.Params,
@@ -124,29 +148,32 @@ export namespace runWeightParity {
 }
 
 /**
- * Execute a parity test comparing computed weights against expected catalog values.
+ * Executes a parity comparison between computed and reference weights for a font family.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} checkResult
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [checkedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isParityPassed
  * @param {ActionParam.PrimitiveType<"integer">} mismatchCount
- * @param {ActionParam.PrimitiveType<"timestamp">} [ranAt]
- * @param {ActionParam.PrimitiveType<"integer">} totalChecked
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} parityScore
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runWeightParity extends ActionDefinition<runWeightParity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runWeightParity';
-    description: 'Execute a parity test comparing computed weights against expected catalog values.';
-    displayName: 'Run Weight Parity Check';
+    description: 'Executes a parity comparison between computed and reference weights for a font family.';
+    displayName: 'Run Weight Parity';
     modifiedEntities: {
       WeightParityCheck: {
         created: true;
